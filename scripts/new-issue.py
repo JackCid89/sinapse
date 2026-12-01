@@ -329,7 +329,7 @@ def document(meta, lang, audio_rel=None):
 {sections}
 
   <footer class="colofon">
-    <p><strong>SINAPSE</strong> — {('revista semanal de ciencia, tecnología e industria.' if lang=='es' else 'weekly magazine of science, technology, and industry.')}</p>
+    <p><strong>SINAPSE</strong>, {('revista semanal de ciencia, tecnología e industria.' if lang=='es' else 'weekly magazine of science, technology, and industry.')}</p>
     <p>{('Editor: Jack Cid · publicado vía GitHub Pages · sin tracking, sin cookies.' if lang=='es' else 'Editor: Jack Cid · published via GitHub Pages · no tracking, no cookies.')}</p>
   </footer>
 

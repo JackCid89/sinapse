@@ -90,7 +90,7 @@ def meta_block_issue(m, lang):
     locale = "en_US" if lang == "en" else "es_ES"
     alt_locale = "es_ES" if lang == "en" else "en_US"
     label = f"No. {m['num3']}" if lang == "en" else f"N.º {m['num3']}"
-    desc = f"{label} · {title} — {disc}."
+    desc = f"{label} · {title} · {disc}."
     og_img = BASE + f"assets/og/n{m['num3']}-{lang}.png"
     published = rfc3339(m["fecha"]) if m["fecha"] else ""
     jsonld = {
@@ -141,11 +141,11 @@ def meta_block_home(lang):
     es_u, en_u = home_url("es"), home_url("en")
     locale = "en_US" if lang == "en" else "es_ES"
     if lang == "en":
-        title = "SINAPSE — weekly magazine of science, technology, and industry"
+        title = "SINAPSE · weekly magazine of science, technology, and industry"
         desc = "Weekly magazine in English on science, technology, and industry. No hype, with context, paper-first."
         feed = "./feed.xml"
     else:
-        title = "SINAPSE — revista semanal de ciencia, tecnología e industria"
+        title = "SINAPSE · revista semanal de ciencia, tecnología e industria"
         desc = "Revista semanal en español sobre ciencia, tecnología e industria. Sin hype, con contexto, paper-first."
         feed = "./feed.xml"
     og_img = BASE + "assets/og/home.png"
