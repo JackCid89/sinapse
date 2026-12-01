@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SINAPSE · No. 008 · December 2026</title>
+<meta name="description" content="SINAPSE No. 008, special issue. Cover: the Riemann hypothesis proof built with Claude passes formal verification and still has no human explanation. Also: the mathematical year of OpenAI and Anthropic, what is rumour and what is not, and how far AI really moves quantum computing forward." />
+<!-- sinapse:meta v1 · generado por build.py, no editar a mano -->
+<link rel="canonical" href="https://jackcid89.github.io/sinapse/en/issues/n008-december-2026.html" />
+<link rel="alternate" hreflang="es" href="https://jackcid89.github.io/sinapse/issues/n008-diciembre-2026.html" />
+<link rel="alternate" hreflang="en" href="https://jackcid89.github.io/sinapse/en/issues/n008-december-2026.html" />
+<link rel="alternate" hreflang="x-default" href="https://jackcid89.github.io/sinapse/issues/n008-diciembre-2026.html" />
+<meta name="theme-color" content="#f6f6f9" />
+<link rel="icon" href="https://jackcid89.github.io/sinapse/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SINAPSE" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="The Riemann hypothesis now has a machine-checked proof: what it lacks is someone who understands it" />
+<meta property="og:description" content="No. 008 · The Riemann hypothesis now has a machine-checked proof: what it lacks is someone who understands it · Mathematics / Number theory." />
+<meta property="og:url" content="https://jackcid89.github.io/sinapse/en/issues/n008-december-2026.html" />
+<meta property="og:image" content="https://jackcid89.github.io/sinapse/assets/og/n008-en.png" />
+<meta property="article:published_time" content="2026-12-01T12:00:00+00:00" />
+<meta property="article:section" content="Mathematics / Number theory" />
+<meta property="article:author" content="Jack Cid" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The Riemann hypothesis now has a machine-checked proof: what it lacks is someone who understands it" />
+<meta name="twitter:description" content="No. 008 · The Riemann hypothesis now has a machine-checked proof: what it lacks is someone who understands it · Mathematics / Number theory." />
+<meta name="twitter:image" content="https://jackcid89.github.io/sinapse/assets/og/n008-en.png" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The Riemann hypothesis now has a machine-checked proof: what it lacks is someone who understands it", "inLanguage": "en", "datePublished": "2026-12-01", "articleSection": "Mathematics / Number theory", "isPartOf": {"@type": "Periodical", "name": "SINAPSE"}, "author": {"@type": "Person", "name": "Jack Cid"}, "publisher": {"@type": "Organization", "name": "SINAPSE"}, "mainEntityOfPage": "https://jackcid89.github.io/sinapse/en/issues/n008-december-2026.html", "image": "https://jackcid89.github.io/sinapse/assets/og/n008-en.png"}</script>
+<!-- /sinapse:meta -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..900;1,8..60,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/sinapse.css?v=20260724f" />
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><div class="bar" id="progBar"></div></div>
+
+<main class="page" id="top">
+
+  <header class="masthead">
+    <h1 class="wordmark"><a href="../../index.html">sinapse<span class="dot">.</span></a></h1>
+    <div class="meta">
+      <strong>No. 008</strong><br>
+      Week 49 · 25 Nov – 1 Dec 2026<br>
+      Weekly edition · English
+    </div>
+  </header>
+
+  <div class="sub">
+    <span>Science · Technology · Industry</span>
+    <span class="lang">
+      <a href="./n008-december-2026.html" aria-current="page">EN</a> · <a href="../../issues/n008-diciembre-2026.html">ES</a>
+    </span>
+  </div>
+
+  <p class="lede">
+    <strong>In this issue:</strong> a special number on the year in which models from OpenAI and Anthropic began to close open problems in mathematics. The cover explains what has been verified in the proof of the Riemann hypothesis and what is missing. The rest of the issue separates what is published from what is rumoured: Navier-Stokes, the 722 manuscripts of October, post-quantum cryptography and the quantum algorithms that agents now design. Jack's column looks for precedents of proofs nobody reads in full. Passiflora checks how much of quantum computing has advanced in the laboratory and how much in the estimates.
+  </p>
+
+  <nav class="toc" aria-label="Contents">
+    <ol>
+      <li><a href="#pulse"><span class="num">01</span><span class="lead"></span><span>Pulse</span></a></li>
+      <li><a href="#cover"><span class="num">02</span><span class="lead"></span><span>Cover</span></a></li>
+      <li><a href="#papers"><span class="num">03</span><span class="lead"></span><span>Papers</span></a></li>
+      <li><a href="#tech"><span class="num">04</span><span class="lead"></span><span>Tech</span></a></li>
+      <li><a href="#industry"><span class="num">05</span><span class="lead"></span><span>Industry</span></a></li>
+      <li><a href="#column"><span class="num">06</span><span class="lead"></span><span>Column</span></a></li>
+      <li><a href="#counterpoint"><span class="num">07</span><span class="lead"></span><span>Counterpoint</span></a></li>
+      <li><a href="#datum"><span class="num">08</span><span class="lead"></span><span>Datum</span></a></li>
+      <li><a href="#appendix"><span class="num">09</span><span class="lead"></span><span>Appendix</span></a></li>
+    </ol>
+  </nav>
+
+  <section class="sec" id="pulse">
+  <div class="sec-head"><span class="sec-num">§ 01</span><h2 class="sec-title">Pulse</h2></div>
+    <article class="pulso-item">
+      <div class="pulso-num"><span class="ord">01</span>P-01</div>
+      <div class="pulso-body">
+        <div class="tags"><span class="tag">Cryptography</span><span class="tag">North America</span><span class="tag">Quantum algorithms</span></div>
+        <h3>Anthropic publishes a quantum algorithm against the lattices of post-quantum cryptography</h3>
+        <p>On 30 November, Anthropic added four papers on lattice problems to its <a href="https://github.com/anthropics/formal-math" target="_blank" rel="noopener">formal-math</a> repository, found with Claude models and with their main theorems formalised in Lean. The central one describes quasi-polynomial-time quantum algorithms for module lattices, the structure used by the ML-KEM and ML-DSA standards. The repository itself calls them "galactic" and warns that the results are asymptotic and the algorithms are not practical for the parameter sets of ML-KEM and ML-DSA. Scott Aaronson, who had flagged the news in advance, <a href="https://scottaaronson.blog/" target="_blank" rel="noopener">wrote</a> that it is a large advance in cryptanalysis and poses no imminent danger to current encryption. At the close of this issue there is no record of a response from NIST.</p>
+        <aside class="enclaro"><em>Post-quantum</em> cryptography rests on problems believed to be hard for a quantum computer as well. The result weakens that belief for one specific family of lattices. The standards remain in force.</aside>
+      </div>
+    </article>
+    <article class="pulso-item">
+      <div class="pulso-num"><span class="ord">02</span>P-02</div>
+      <div class="pulso-body">
+        <div class="tags"><span class="tag">Quantum computing</span><span class="tag">Europe</span><span class="tag">Formal verification</span></div>
+        <h3>Google DeepMind agents make quantum algorithms cheaper and prove each gain in Lean</h3>
+        <p>A team from Google DeepMind and Google Quantum AI describes on <a href="https://arxiv.org/abs/2611.09822" target="_blank" rel="noopener">arXiv</a> how groups of Gemini-based agents searched for cheaper quantum programs and formally proved every result. The gains over prior baselines reach 2.55 times for parallel search, 290 times for quantum arithmetic, and 11, 8 and 2.5 times for simulations relevant to fusion, photochemistry and drug metabolism. These are resource estimates. None of the algorithms has run on a machine.</p>
+        <aside class="enclaro">The cost of a quantum algorithm is counted in gates and error-corrected qubits. Lowering it brings forward the date on which a real machine could run it, without the machine having changed.</aside>
+      </div>
+    </article>
+    <article class="pulso-item">
+      <div class="pulso-num"><span class="ord">03</span>P-03</div>
+      <div class="pulso-body">
+        <div class="tags"><span class="tag">Complexity</span><span class="tag">North America</span><span class="tag">Rumours</span></div>
+        <h3>P versus NP is still open; what exists are neighbouring results</h3>
+        <p>The rumour that a lab has secretly solved P versus NP has no support. What has been published is narrower. Anthropic's repository includes <a href="https://github.com/anthropics/formal-math" target="_blank" rel="noopener">two formalisations</a> credited to Claude: a circuit lower bound that implies VP ≠ VNP, the algebraic analogue of the problem, and a counting algorithm that refutes the exponential time hypothesis. Neither has been peer reviewed. Aaronson wrote on 25 November that he feels a proof of P ≠ NP "is not far", the opposite of what the rumour claims.</p>
+        <aside class="enclaro">Proving P ≠ NP would confirm that some problems are truly hard. It would break no cipher: RSA and elliptic curves depend on specific problems whose hardness nobody has proved.</aside>
+      </div>
+    </article>
+    <article class="pulso-item">
+      <div class="pulso-num"><span class="ord">04</span>P-04</div>
+      <div class="pulso-body">
+        <div class="tags"><span class="tag">Olympiad</span><span class="tag">Asia</span><span class="tag">Evaluation</span></div>
+        <h3>Huawei and Xiaohongshu say they reached the maximum score at the Shanghai olympiad</h3>
+        <p>The two Chinese companies reported in July that their systems Celia and dots-note-3.0 solved all six questions of the International Mathematical Olympiad, 42 points out of 42, according to <a href="https://techxplore.com/news/2026-07-ai-humans-score-math-contest.html" target="_blank" rel="noopener">the AFP news agency</a>. Xiaohongshu states that its solutions were handed to the organisers for grading and that there was no human intervention. An investor, Deedy Das, also posted that four models from OpenAI, Anthropic, Axiom Math and Moonshot AI did the same in a self-run test, with no official grading. What is missing to date: the AFP report cites no confirmation from the olympiad, and SINAPSE has not found an official list of results for AI systems. Among the 666 human contestants there were seven perfect scores.</p>
+        <aside class="enclaro">A test that several systems solve completely no longer tells them apart. The olympiad measures problems with a known solution and a time limit, which is a different task from research.</aside>
+      </div>
+    </article>
+    <article class="pulso-item">
+      <div class="pulso-num"><span class="ord">05</span>P-05</div>
+      <div class="pulso-body">
+        <div class="tags"><span class="tag">Prizes</span><span class="tag">North America</span><span class="tag">Mathematics</span></div>
+        <h3>The 2026 Fields Medals go to Deng, Pardon, Tsimerman and Wang</h3>
+        <p>The International Mathematical Union awarded the <a href="https://www.simonsfoundation.org/2026/07/23/2026-fields-medals-awarded-to-four-of-worlds-top-mathematicians/" target="_blank" rel="noopener">Fields Medals</a> in Philadelphia on 23 July to Yu Deng (University of Chicago), John Pardon (Stony Brook), Jacob Tsimerman (University of Toronto) and Hong Wang (New York University). Wang is the third woman to receive it in ninety years. Tsimerman supervised at Harvard the undergraduate thesis of Levent Alpöge, the author of the Riemann proof.</p>
+      </div>
+    </article>
+    <article class="pulso-item">
+      <div class="pulso-num"><span class="ord">06</span>P-06</div>
+      <div class="pulso-body">
+        <div class="tags"><span class="tag">Number theory</span><span class="tag">Latin America</span><span class="tag">Reactions</span></div>
+        <h3>"Something like a Rosetta Stone": the reading from Chile</h3>
+        <p>Héctor Pasten, a mathematician at the Pontificia Universidad Católica de Chile, told <a href="https://www.biobiochile.cl/noticias/ciencia-y-tecnologia/ciencia/2026/11/20/matematico-asegura-que-probo-la-hipotesis-de-riemann-gracias-a-claude-llevaba-167-anos-sin-solucion.shtml" target="_blank" rel="noopener">BioBioChile</a> that the Riemann proof, if it is correct and understood, "completes a dictionary between branches of mathematics where the connections were only partial". The remark points at what interests specialists most. The central idea, according to Alpöge himself, carries over to the integers a method that until now worked for curves over finite fields. Most specialists had taken the hypothesis to be true for decades.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="sec" id="cover">
+  <div class="sec-head"><span class="sec-num">§ 02</span><h2 class="sec-title">Cover</h2></div>
+
+    <p class="portada-meta">USA · Mathematics · Number theory</p>
+    <h1 class="article-title">The Riemann hypothesis now has a machine-checked proof: <em>what it lacks is someone who understands it</em></h1>
+    <p class="article-deck">On 20 November a mathematician at Anthropic published a formal proof of the Riemann hypothesis developed with Claude. The Lean community certified the next day that the code proves the correct statement. No version exists yet that a person can read, and the Clay Institute prize is years away.</p>
+    <p class="byline"><span>By the SINAPSE newsroom</span><span>1 December 2026</span></p>
+
+    <div class="prose">
+      <p class="dropcap">On 20 November, Levent Alpöge published a <a href="https://alpo.ge/remark.pdf" target="_blank" rel="noopener">four-page note</a> and a file of about 17 million lines of Lean, the language in which a program checks every logical step of a proof. The note states that the code proves the Riemann hypothesis, posed in 1859, and its generalisation to Dirichlet L-functions. Alpöge is a number theorist and has worked at Anthropic since 2024. He developed the argument with an internal version of Claude between 6 October and 16 November. The published information does not say which model it is, and it is not available outside the company.</p>
+
+      <p>The next day, the Lean FRO and the Mathlib Initiative published a <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis" target="_blank" rel="noopener">joint statement</a>: "We have full confidence that Alpöge's proof of the Riemann Hypothesis is correct". The statement lists three checks. The statement of the theorem is the one already in the Mathlib library, vetted by experts. Two independent tools confirm that the theorem proved matches that statement and that the code redefines no symbol. And the exported proof passes several checkers written in different languages, two of which come with a formal proof that they cannot accept a false proof. Andrew Sutherland, at MIT, and Michael Rubinstein, at the University of Waterloo, repeated the compilation on their own.</p>
+
+      <h3>What is verified and what is missing</h3>
+
+      <p>Formal correctness is verified: barring a simultaneous failure of every checker, the statement is a theorem. Everything else that mathematics means by a proof is missing. Alpöge has not published an exposition in natural language. Andrew Granville and Maksym Radziwill criticised the clarity of the document, according to the reports in <a href="https://www.nature.com/articles/d41586-026-03812-7" target="_blank" rel="noopener"><em>Nature</em></a> and USA Today. SINAPSE could not read the full text of either and so does not reproduce their words. Terence Tao wrote, after a first reading, that the argument "appears to use the full power of modern developments on the Langlands program and arithmetic geometry". James Maynard thinks human understanding is not far off.</p>
+
+      <p>The work of reduction has already begun. On 25 November, Luke Sernau, at Anthropic, published a <a href="https://github.com/lsernau/grh-lean" target="_blank" rel="noopener">300,000-line version</a> and a compact one of 76,000. According to its documentation, 177,492 lines of the first are known results that Mathlib did not yet contain and 122,410 are the new argument. Rubinstein published <a href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/" target="_blank" rel="noopener">two reading guides</a> on 28 November. The Clay Institute, which offers a million dollars for the problem, requires publication in a refereed journal, a two-year wait and general acceptance. Its rules do not mention AI. Its president, Martin Bridson, spoke of "an announcement of historic significance" and of a "long and difficult" road to understanding it. Hours after the announcement, the problem was still on the institute's list of unsolved problems, according to AP.</p>
+
+      <p>Claude's role also needs qualifying. Alpöge guided the work and describes tens of cases in which the model carried an idea from a simplified setting to the full argument. In August, another Anthropic employee with little mathematical training had asked a research version of Claude to attack the problem. The model generated 31 million tokens and 650 ideas with 60 agents and did not solve it. It improved a bound on the proportion of zeros on the critical line, and the company wrote at the time that it did not expect those techniques to lead to the proof.</p>
+
+      <h3>The year that led here</h3>
+
+      <p>The proof closes a ten-month sequence. In February, Donald Knuth <a href="https://www-cs-faculty.stanford.edu/~knuth/papers/claude-cycles.pdf" target="_blank" rel="noopener">reported</a> that Claude Opus 4.6 had found the construction that settled a problem on Hamiltonian cycles he had been stuck on for weeks; Knuth wrote the proof. On 20 May, OpenAI announced that a reasoning model had disproved Erdős's unit distance conjecture, from 1946, and three mathematicians later published a version verified by hand. On 19 July, Alpöge presented a counterexample to the Jacobian conjecture in dimension three, credited to Claude; the two-variable case remains open and Tao <a href="https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/" target="_blank" rel="noopener">analysed it</a> two days later.</p>
+
+      <p>On 8 September, OpenAI announced a solution to the Navier-Stokes problem with an external force, found by about 10,000 agents and formalised in Lean. The announcement came twelve hours after Tristan Buckmaster made public closely related results obtained with Alpöge. Buckmaster maintains that their progress was leaked to OpenAI days earlier and may have steered the agents' work. OpenAI denies it and says the methods differ significantly. As far as we know, there is no independent review of what happened. The case with no external force, the one almost all mathematicians regard as the problem, is still unsolved. On 6 October the company released 722 manuscripts at once. Three were retracted within a day and fourteen were revised.</p>
+
+      <h3>What is rumour</h3>
+
+      <p>Four claims are circulating without verification. The first is a human proof: Ravi Vakil, president of the American Mathematical Society, <a href="https://www.scientificamerican.com/article/dueling-claims-of-riemann-hypothesis-proofs-emerge/" target="_blank" rel="noopener">announced</a> on the same 20 November that Alessandro Masullo, at Stanford, had held a proof made without AI for months. Brian Conrad, who is reviewing it, said it is "undergoing major revision". The second is a Navier-Stokes blow-up with no external force that Alpöge and Buckmaster posted that day and nobody has confirmed. The third, that some lab has solved P versus NP, is false as far as anyone knows. The fourth is the cryptographic "bombshells" that Aaronson said he knew of from several sources. One has now been published and is in this issue's Pulse. Of the others, he writes that he cannot trace where they come from.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="papers">
+  <div class="sec-head"><span class="sec-num">§ 03</span><h2 class="sec-title">Papers</h2></div>
+    <p class="sec-desc">Annotated reads of the week.</p>
+    <article class="paper">
+      <div class="tags"><span class="tag">Number theory</span><span class="tag">Formal proof</span><span class="tag">North America</span></div>
+      <h3>A proof of the generalised Riemann hypothesis for Dirichlet L-functions, in Lean</h3>
+      <p class="cite">L. Alpöge, <em>Remark</em>, 4-page note and Lean 4 formalisation, 20 November 2026. Reduced version: L. Sernau, <em>GRH for Dirichlet L-functions, in Lean 4</em>, 25 November. Not peer reviewed.</p>
+      <p>The note presents the result and sketches the starting point: a descendant of the argument with which Sergei Stepanov simplified the proof of the Riemann hypothesis for curves over finite fields. Taking it to the integers requires controlling the length of a chain of theta lifts. The <a href="https://github.com/lsernau/grh-lean" target="_blank" rel="noopener">reduced version</a> separates the library of known results from the new argument and is the one the Lean community has adopted for further work.</p>
+      <p class="why">It is the first Millennium problem with a formal proof accepted by the community that maintains the checker. It is also the first major proof to be published before its explanation exists.</p>
+    </article>
+    <article class="paper">
+      <div class="tags"><span class="tag">Partial differential equations</span><span class="tag">Fluid mechanics</span><span class="tag">North America · Europe</span></div>
+      <h3>A finite-time singularity for Navier-Stokes with a smooth external force</h3>
+      <p class="cite">OpenAI, <em>On the Navier–Stokes Millennium Prize Problem</em>, 166-page manuscript and Lean repository, 8 September 2026. Not peer reviewed.</p>
+      <p>The <a href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener">manuscript</a> builds a three-dimensional solution whose velocity diverges in finite time under a smooth external force, which corresponds to statements C and D of the Clay Institute formulation. It builds on the strategy that Diego Córdoba and Luis Martínez-Zoroa <a href="https://arxiv.org/abs/2309.08495" target="_blank" rel="noopener">published in 2023</a> for the Euler equations. Charles Fefferman, who wrote the official problem statement, told <a href="https://www.quantamagazine.org/ai-has-solved-one-of-maths-1-million-millennium-prize-problems-20260908/" target="_blank" rel="noopener"><em>Quanta</em></a> that the heroes of the story are those two Spanish mathematicians.</p>
+      <p class="why">OpenAI waived the prize and the Clay Institute spoke of a problem "apparently settled". Independent review of the 166 pages is not finished, and the case with no external force stays open.</p>
+    </article>
+    <article class="paper">
+      <div class="tags"><span class="tag">AI evaluation</span><span class="tag">Methodology</span><span class="tag">North America</span></div>
+      <h3>What happens when the conjectures are chosen at random</h3>
+      <p class="cite">H. Jenne, D. Brown, J. He and H. Kvinge, <em>Beyond Selected Breakthroughs: Evaluating Language Models on Randomly Sampled Mathematical Conjectures</em>, arXiv:2610.40382, 29 October 2026. Preprint.</p>
+      <p>The authors collect conjectures from papers posted to arXiv since February 2026 and apply frontier GPT models to a random sample of 200, with a reproducible protocol and no problem-specific mathematical guidance. The models propose a candidate solution for roughly 60% of the conjectures, and counterexamples are 1.3 times more common than proofs. <a href="https://arxiv.org/abs/2610.40382" target="_blank" rel="noopener">The paper</a> does not verify the solutions: it analyses what kind they are.</p>
+      <p class="why">Some of the resolutions exploit an under-specified statement, such as proposing the trivial group as a counterexample, and others follow from results already published. The year's big announcements are a chosen sample, and this paper measures what is left out.</p>
+    </article>
+  </section>
+
+  <section class="sec" id="tech">
+  <div class="sec-head"><span class="sec-num">§ 04</span><h2 class="sec-title">Tech</h2></div>
+    <p class="sec-desc">What&#x27;s moving in hardware, software and infrastructure this week.</p>
+    <div class="ti-grid">
+      <article class="ti-item">
+        <div class="ti-cat">Verification · Lean</div>
+        <div class="ti-body">
+          <h3>How a 17-million-line proof gets checked</h3>
+          <p>The Lean community applied four criteria fixed in advance: that the statement is the right one, that the code compiles, that the theorem proved matches the statement without redefining anything, and that the exported proof passes independent checkers. The checks ran on an inert export, out of reach of any malicious code in the sources. Sutherland maintains a <a href="https://math.mit.edu/~drew/grh/" target="_blank" rel="noopener">record of the verification files</a>. Compiling the original took substantial computing resources, and volunteers repeated it several times.</p>
+        </div>
+      </article>
+      <article class="ti-item">
+        <div class="ti-cat">AI · Agents</div>
+        <div class="ti-body">
+          <h3>722 manuscripts, three hours per result</h3>
+          <p>According to OpenAI, the internal model behind the 6 October release spent three hours on average on each result and was tried on about 4,000 problems. About half of the manuscripts come with a proof that can be checked in Lean. Confirming that the proof corresponds to what the text claims has to be done by hand, and some formalisations prove weaker results than those announced. The company does not vouch for the validity of the unformalised results.</p>
+        </div>
+      </article>
+      <article class="ti-item">
+        <div class="ti-cat">Quantum · Error correction</div>
+        <div class="ti-body">
+          <h3>Decoders and codes designed by AI, with a warning</h3>
+          <p>A Harvard-led preprint described in April a neural decoder that <a href="https://thequantuminsider.com/2026/04/11/ai-decoder-could-cut-quantum-errors-by-up-to-17x-study-finds/" target="_blank" rel="noopener">cuts the error rate by up to 17 times</a>. NVIDIA <a href="https://thequantuminsider.com/2026/07/15/nvidia-says-ai-decoder-achieved-up-to-347-x-cut-in-quantum-logical-error-rates/" target="_blank" rel="noopener">reported in July</a> a gain of up to 347 times on colour codes, measured under benchmark conditions. The <a href="https://arxiv.org/abs/2607.25865" target="_blank" rel="noopener">OmniQEC</a> system uses language models to search for error-correcting codes suited to the hardware. Barış Özgüler shows in <a href="https://arxiv.org/abs/2609.19090" target="_blank" rel="noopener">another paper</a> that a manipulated AI adviser can induce a harmful correction, and proposes calibration measurements to certify each update.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="industry">
+  <div class="sec-head"><span class="sec-num">§ 05</span><h2 class="sec-title">Industry</h2></div>
+    <p class="sec-desc">Capital, supply chains and capacity.</p>
+    <div class="ti-grid">
+      <article class="ti-item">
+        <div class="ti-cat">Markets · USA</div>
+        <div class="ti-body">
+          <h3>The proof was announced a day after Anthropic's stock market debut, and there are two accounts of why</h3>
+          <p>The work ended in the early hours of 16 November. Anthropic began trading on the Nasdaq on Thursday the 19th, raising 81 billion dollars according to AP, and the proof was made public on Friday the 20th. There are two accounts of those four days. <a href="https://abcnews.com/Technology/wireStory/anthropic-worker-claims-solved-holy-grail-math-problems-138338426" target="_blank" rel="noopener">The AP news agency</a> wrote on the 20th that Alpöge messaged the chief executive, Dario Amodei, to ask about "my ability to announce". <a href="https://www.scientificamerican.com/article/who-is-levent-alpoege-the-reclusive-genius-behind-ais-math-conquest/" target="_blank" rel="noopener"><em>Scientific American</em></a> reported on the 24th that it was Amodei who asked him to save the announcement until after the listing. Several outlets also attribute to Alpöge the claim that the timing had nothing to do with the debut; SINAPSE has not located the original statement. Anthropic did not answer AP's request for comment and, as of 30 November, has not explained the sequence.</p>
+        </div>
+      </article>
+      <article class="ti-item">
+        <div class="ti-cat">Governance · Mathematics</div>
+        <div class="ti-body">
+          <h3>Twenty-eight Fields medallists sign against using open problems as a scoreboard</h3>
+          <p>On 11 September, three days after the Navier-Stokes announcement, 28 Fields medallists published the declaration <em>A Severe Misalignment of AI in Mathematics</em>. It warns of the damage done by treating unsolved problems as benchmarks that do not improve human understanding. OpenAI then formed an advisory board of nine mathematicians, hosted at the Institute for Advanced Study in Princeton, which published recommendations on 29 September. The company had said it began large-scale work on the Millennium problems on 1 September, after hearing rumours that Anthropic had solved two.</p>
+        </div>
+      </article>
+      <article class="ti-item">
+        <div class="ti-cat">Quantum · Public funding</div>
+        <div class="ti-body">
+          <h3>The Department of Energy pays for error correction designed with AI</h3>
+          <p>On 9 October the US Department of Energy announced twelve phase-two awards under its Genesis Mission. One of them puts 12 million dollars into a Harvard-led project, which <a href="https://thequantuminsider.com/2026/11/23/quera-12-million-doe-ai-quantum-error-correction/" target="_blank" rel="noopener">QuEra joined</a> on 23 November. The plan is to use AI models to identify the errors that affect each scientific workload and to design tailored codes and decoders for chemistry, materials and nuclear science. Testing will run on QuEra's neutral-atom machines, at Harvard and at MIT.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec columna" id="column">
+  <div class="sec-head"><span class="sec-num">§ 06</span><h2 class="sec-title">Column</h2></div>
+
+    <h1 class="article-title">Four colours, a stack of oranges and seventeen million lines: <em>we have lived with proofs nobody reads before</em></h1>
+    <p class="byline"><span>By Jack Cid</span><span>1 December 2026</span></p>
+
+    <div class="prose">
+      <p class="dropcap">Last week I read many times that mathematics had entered unknown territory: a true theorem, certified by a machine, that no person can explain. I think the territory is better mapped than it looks. We have been here at least three times, and going over how we got out helps to see what is really new in the Riemann proof.</p>
+
+      <h3>Three precedents</h3>
+
+      <p>In 1976, Kenneth Appel and Wolfgang Haken proved the four colour theorem by reducing the problem to nearly two thousand configurations that a computer checked one by one. No mathematician could repeat the calculation by hand. Some said it was not a proof at all. The discomfort lasted until 2005, when Georges Gonthier formalised the whole proof in the Coq assistant. Twenty-nine years passed between the result and a verification that put the sceptics at ease.</p>
+
+      <p>In 1998, Thomas Hales announced the proof of Kepler's conjecture on the densest way to stack spheres, the one used for oranges at the greengrocer's. The referees at <em>Annals of Mathematics</em> worked for years and ended up declaring themselves 99% certain, because they could not check every calculation. Hales answered by formalising his own proof. The Flyspeck project finished in 2014, sixteen years after the announcement.</p>
+
+      <p>The third case has no computer in it. The classification of the finite simple groups fills tens of thousands of pages spread over hundreds of papers by about a hundred authors. It was declared finished in 1983, a gap was found, and the gap was closed in 2004. It is doubtful that anyone has read it in full. The community has spent decades writing a shorter second version, and uses the theorem in the meantime.</p>
+
+      <h3>What changes this time</h3>
+
+      <p>In all three cases verification arrived before understanding, the distance between the two was measured in decades, and the discipline covered it with patient expository work. The Riemann case has the same shape. It differs in three things.</p>
+
+      <p>The speed is different. The proof was developed in six weeks, and within five days someone cut it from seventeen million lines to 76,000. If the reduction keeps that pace, the version a person can read will arrive in months. That favours the optimists, and on this point I count myself among them.</p>
+
+      <p>The ownership is different. Appel and Haken used a computer at their university and anyone could rewrite their program. The Riemann proof came out of an internal model at a company that had just gone public, and the argument exists only because that model exists. The code is open. The ability to produce the next theorem belongs to whoever has the model. Peter Sarnak put it more carefully than I do when he voiced concern about the commercialisation of theorems.</p>
+
+      <p>And the volume is different. Hales's referees had one paper for years. Today there are 722 manuscripts from a single lab and a repository from another that grows every week. The four colour theorem had twenty-nine years of attention. Each of these results will get a fraction of that, because the mathematicians who can explain are the same ones as before. That seems to me to be the decision that has to be made: who pays for the work of understanding. The companies that produce the proofs have the money and, for now, no incentive to spend it on that.</p>
+    </div>
+  </section>
+
+  <section class="sec contraste" id="counterpoint">
+  <div class="sec-head"><span class="sec-num">§ 07</span><h2 class="sec-title">Counterpoint</h2></div>
+
+    <h1 class="article-title">The quantum computer is advancing faster <em>on paper than in the cryostat</em></h1>
+    <p class="article-deck">In one year, AI has lowered the estimated cost of several quantum algorithms and has weakened a family of ciphers designed to resist them. None of those gains happened on a machine. What has moved forward is the date in the estimates, and with it the bill for whoever has to migrate.</p>
+    <p class="byline"><span>By Passiflora Caerulea</span><span>1 December 2026</span></p>
+
+    <div class="prose">
+      <p>The phrase of the season is that AI will bring quantum computing forward. It has a true version and a brochure version, and it is worth separating them before someone signs a budget on the strength of the second.</p>
+
+      <p>The true version is in the first line of the <a href="https://arxiv.org/abs/2611.09822" target="_blank" rel="noopener">Google DeepMind paper</a>: the date by which a quantum computer will solve scientific problems depends on better algorithms as much as on better hardware. Its agents cut by 290 times the cost of an arithmetic routine that many other algorithms reuse, and by between 2.5 and 11 times the cost of three simulations. Every gain is proved in Lean. It is serious, checkable work.</p>
+
+      <h3>What came down was the estimate</h3>
+
+      <p>Factoring shows it best. In 2019, Craig Gidney and Martin Ekerå <a href="https://arxiv.org/abs/1905.09749" target="_blank" rel="noopener">estimated</a> that breaking a 2,048-bit RSA key would take 20 million physical qubits. In 2025, Gidney <a href="https://arxiv.org/abs/2505.15917" target="_blank" rel="noopener">lowered the figure</a> to under a million. In March 2026, Madelyn Cain and coauthors <a href="https://arxiv.org/abs/2603.28627" target="_blank" rel="noopener">put it</a> at about 10,000 reconfigurable atomic qubits, at the price of run times of months, and <a href="https://eprint.iacr.org/2026/2665" target="_blank" rel="noopener">an estimate for cat qubits</a> gives 22,593. That is two thousand times fewer qubits in seven years.</p>
+
+      <p>All of that descent took place in papers. On real hardware, the numbers factored with Shor's algorithm without shortcuts still have two digits. The distance between the machine that exists and the machine that is needed has shrunk because the second one got smaller on paper. The first grows at another pace, set by cryostats, lasers and error rates, and no Lean proof speeds that up.</p>
+
+      <h3>The cipher that was meant to hold</h3>
+
+      <p>The other half of the story is more awkward. The post-quantum standards that NIST selected in 2022 and standardised in 2024, ML-KEM and ML-DSA, rest on module lattices. On 30 November, Anthropic published a quasi-polynomial-time quantum algorithm against that structure. It is impractical for the parameters in use, and the repository says so explicitly. As of 30 November we have found no response from NIST and no independent review of the four papers. Aaronson points out that constants tend to get improved, and that he asked at the time why larger keys were not accepted in exchange for a less structured problem.</p>
+
+      <p>How it became known also matters. Several cryptographers were briefed in private. One posted a hash of the paper's title, a way to show later that the title was already known, and someone else recovered the title by trying combinations with two language models. Between 25 and 30 November, what was known about post-quantum cryptography travelled as rumour, according to <a href="https://scottaaronson.blog/" target="_blank" rel="noopener">Aaronson's account</a>. No rule says how a cryptanalysis found by a private model should be disclosed.</p>
+
+      <h3>Who carries the earlier date</h3>
+
+      <p>An estimate that falls has real effects even if no machine reaches it. It raises the valuation of whoever sells quantum hardware and of whoever sells the model that made the estimate. And it shortens the deadline for anyone holding data that must stay secret in 2040, because what is intercepted today can be decrypted once the machine exists. The timeline NIST proposed in 2024 retires RSA and elliptic curves between 2030 and 2035. Those who already migrated to module lattices now have to decide whether to migrate again.</p>
+
+      <p>There is also a problem of trust that the enthusiasm skips. If an agent designs the decoder, the error-correcting code and the algorithm, someone has to certify the agent. <a href="https://arxiv.org/abs/2609.19090" target="_blank" rel="noopener">Özgüler's paper</a> shows that a manipulated adviser can propose a harmful correction that passes for a good one. Lean certifies that the algorithm costs what the theorem says. It does not certify that the machine exists, that the error model is the real one, or that the advice the operator received was honest.</p>
+    </div>
+
+    <div class="atlas">
+      <div class="atlas-head">Atlas of the problem · 7 dimensions</div>
+      <dl>
+        <dt>Countries in the headline</dt>
+        <dd>The United States. The announcements carry the names of Anthropic, OpenAI and Google, and the public conversation is about a race between three companies.</dd>
+        <dt>Countries in the actual story</dt>
+        <dd>The United Kingdom (the DeepMind team), Spain (the Córdoba and Martínez-Zoroa strategy under both fluid results), France (the cat-qubit estimates) and the many countries that adopt NIST standards by reference, much of Latin America among them, with little capacity of their own to assess a cryptanalysis.</dd>
+        <dt>Who profits</dt>
+        <dd>The labs that publish the result, whose valuation rises with each milestone. The makers of quantum hardware, who raise capital on shorter timelines. And the vendors of cryptographic migration, who sell the same urgency.</dd>
+        <dt>Who pays</dt>
+        <dd>The administrations and banks that already migrated to module lattices and may have to do the work again. The institutions with no cryptography team, which depend on what a foreign body decides. And the mathematicians and cryptographers who review for free what the companies publish.</dd>
+        <dt>5 / 10-year horizon</dt>
+        <dd>In 5 years: even lower estimates and, with luck, the first error-corrected runs of small algorithms; deployed encryption will still stand. In 10: either the hardware catches up with the estimates, or a double migration will have been paid for a machine that did not arrive.</dd>
+        <dt>Regulatory gap</dt>
+        <dd>There is no disclosure procedure for cryptanalysis found by private models, and no duty to release the model that produced it. The standards were set in 2024 on a hardness assumption that changed in 2026.</dd>
+        <dt>Blind spot</dt>
+        <dd>What counts as progress in quantum computing here is progress in the theory about it. The indicator that matters, how many logical qubits work and for how long, is moved by physics labs and has barely made this month's headlines.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" id="datum">
+  <div class="sec-head"><span class="sec-num">§ 08</span><h2 class="sec-title">Datum of the week</h2></div>
+
+    <div class="dato">
+      <p class="dato-num" style="--ch:19">20,000,000 → 10,000</p>
+      <p class="dato-lbl">physical qubits estimated to break RSA-2048, from 2019 to 2026</p>
+      <p class="dato-body">In 2019, Gidney and Ekerå calculated <strong>20 million</strong> qubits and eight hours. In 2025, Gidney lowered it to <strong>under a million</strong> and less than a week. In March 2026, Cain and coauthors put it at about <strong>10,000</strong> atomic qubits, with runs lasting months. All three figures are estimates under assumed architectures and error rates, and they cannot be compared with one another without caveats. None is a demonstration on hardware.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="appendix">
+  <div class="sec-head"><span class="sec-num">§ 09</span><h2 class="sec-title">Appendix · technical notes</h2></div>
+    <p class="sec-desc">Detail on the papers from section 03.</p>
+    <article class="appendix-paper">
+      <h3><span class="pnum">Paper 01</span>The Alpöge and Claude proof of the generalised Riemann hypothesis</h3>
+      <div class="appendix-meta">
+        <div>Discipline<strong>Mathematics / Number theory</strong></div>
+        <div>Region<strong>USA (Anthropic) · verification in the USA, Canada and the international Lean community</strong></div>
+        <div>Publication<strong>Author's note and Lean 4 code · 20 November 2026 · not peer reviewed</strong></div>
+      </div>
+      <dl>
+        <dt>Summary</dt><dd>Formal proof of the Riemann hypothesis and of its generalisation to Dirichlet L-functions. The original has about 17 million lines of Lean. Reduced versions of 300,000 and 76,000 lines exist.</dd>
+        <dt>Methodology</dt><dd>Development guided by a mathematician with an internal version of Claude, from 6 October to 16 November. The starting idea adapts Stepanov's method to the integers through a chain of theta lifts. Verification used the official Lean kernel, statement-comparison tools and independent checkers.</dd>
+        <dt>Limitations</dt><dd>There is no exposition in natural language and specialists do not yet understand the full argument. The model used is not public, so the process cannot be reproduced. It has not been peer reviewed, a Clay Institute requirement. It covers Dirichlet L-functions; other extensions of the hypothesis remain unproved.</dd>
+        <dt>Link</dt><dd><a href="https://alpo.ge/remark.pdf" target="_blank" rel="noopener">alpo.ge · Remark (author&#x27;s note)</a></dd>
+      </dl>
+    </article>
+    <article class="appendix-paper">
+      <h3><span class="pnum">Paper 02</span>Navier-Stokes with an external force: a finite-time singularity</h3>
+      <div class="appendix-meta">
+        <div>Discipline<strong>Mathematics / Partial differential equations</strong></div>
+        <div>Region<strong>USA (OpenAI) · underlying method developed in Spain (ICMAT and CUNEF)</strong></div>
+        <div>Publication<strong>166-page manuscript and Lean repository · 8 September 2026 · not peer reviewed</strong></div>
+      </div>
+      <dl>
+        <dt>Summary</dt><dd>Construction of a solution of the Navier-Stokes equations in three dimensions that develops a singularity in finite time under a smooth external force. It answers statements C and D of the Millennium problem.</dd>
+        <dt>Methodology</dt><dd>Search with about 10,000 agents on an internal model, starting from the Córdoba and Martínez-Zoroa strategy for the Euler equations. The result was formalised in Lean.</dd>
+        <dt>Limitations</dt><dd>The case with no external force is still open. Independent review of the manuscript is not complete, and it includes checking that the Lean statement matches the mathematical one. There is a priority dispute with Buckmaster and Alpöge, which OpenAI rejects. <em>Scientific American</em> asked whether the company had solved the version of the problem that matters.</dd>
+        <dt>Link</dt><dd><a href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener">openai.com · On the Navier–Stokes Millennium Prize Problem</a></dd>
+      </dl>
+    </article>
+    <article class="appendix-paper">
+      <h3><span class="pnum">Paper 03</span>Language models facing conjectures chosen at random</h3>
+      <div class="appendix-meta">
+        <div>Discipline<strong>AI evaluation / Mathematics</strong></div>
+        <div>Region<strong>USA</strong></div>
+        <div>Publication<strong>arXiv:2610.40382 · 29 October 2026 · preprint</strong></div>
+      </div>
+      <dl>
+        <dt>Summary</dt><dd>Introduces OpenConjecture, a set of conjectures drawn from arXiv papers since February 2026. On a random sample of 200, the models propose candidate solutions for roughly 60%, with counterexamples 1.3 times more common than proofs.</dd>
+        <dt>Methodology</dt><dd>Three passes of frontier GPT models with a reproducible protocol and no problem-specific guidance. The authors classify the solutions by novelty, relation to the literature and fidelity to the statement.</dd>
+        <dt>Limitations</dt><dd>There is no expert verification of the candidate solutions, so the 60% is a response rate and not a success rate. It evaluates models from one company only. Recent arXiv conjectures do not represent the famous open problems.</dd>
+        <dt>Link</dt><dd><a href="https://arxiv.org/abs/2610.40382" target="_blank" rel="noopener">arxiv.org · 2610.40382</a></dd>
+      </dl>
+    </article>
+  </section>
+
+  <footer class="colofon">
+    <p><strong>SINAPSE</strong>, weekly magazine of science, technology, and industry.</p>
+    <p>Editor: Jack Cid · published via GitHub Pages · no tracking, no cookies.</p>
+  </footer>
+
+</main>
+
+<script src="../../assets/reader-preferences.js?v=20260724f" defer></script>
+<script src="../../assets/toc-observer.js?v=20260724f" defer></script>
+</body>
+</html>

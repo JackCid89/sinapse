@@ -130,6 +130,24 @@
           }
         }
       }
+    },
+    {
+      "numero": 8,
+      "fecha": "2026-12-01",
+      "archivo": "n008-diciembre-2026.html",
+      "portada": {
+        "titulo": "La hipótesis de Riemann ya tiene una prueba verificada por máquina: falta que alguien la entienda",
+        "disciplina": "Matemáticas / Teoría de números"
+      },
+      "i18n": {
+        "en": {
+          "archivo": "n008-december-2026.html",
+          "portada": {
+            "titulo": "The Riemann hypothesis now has a machine-checked proof: what it lacks is someone who understands it",
+            "disciplina": "Mathematics / Number theory"
+          }
+        }
+      }
     }
   ]
 }
