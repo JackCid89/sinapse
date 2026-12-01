@@ -262,7 +262,8 @@ def document(meta, lang, audio_rel=None):
     c = meta[lang]
     num3 = str(meta["numero"]).zfill(3)
     label = f"No. {num3}" if lang == "en" else f"N.º {num3}"
-    title_tag = (f"SINAPSE · {label} · {meta.get('titulo_mes', '')}").strip(" ·")
+    mes = (meta.get("titulo_mes_en") if lang == "en" else None) or meta.get("titulo_mes", "")
+    title_tag = (f"SINAPSE · {label} · {mes}").strip(" ·")
     up = "../" if lang == "es" else "../../"
     other = (f'../en/issues/{meta["en_file"]}' if lang == "es"
              else f'../../issues/{meta["es_file"]}')
