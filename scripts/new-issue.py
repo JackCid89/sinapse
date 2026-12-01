@@ -56,7 +56,7 @@ SEC_IDS = {
     "en": ["pulse", "cover", "papers", "tech", "industry", "column",
            "counterpoint", "datum", "appendix"],
 }
-CSSV = "20260724f"
+CSSV = "20261201a"
 
 
 def e(s):
@@ -191,11 +191,21 @@ def _nch(num_html):
     return len(t.strip())
 
 
+def render_delta(delta):
+    """Variación del Dato: {"dir": "up"|"down", "valor": "+20,7 %", "texto": "..."}."""
+    if not delta:
+        return ""
+    glyph = "▲" if delta.get("dir") == "up" else "▼"
+    return (f'      <p class="dato-delta"><span class="dir" aria-hidden="true">{glyph}</span>'
+            f'<strong>{raw(delta["valor"])}</strong><span>{raw(delta["texto"])}</span></p>\n')
+
+
 def render_dato(d, lang):
     return (f'  <section class="sec" id="{SEC_IDS[lang][7]}">\n' + sec_head(8, SEC_TITLES[lang][7]) + "\n\n"
             '    <div class="dato">\n'
             f'      <p class="dato-num" style="--ch:{_nch(d["num_html"])}">{raw(d["num_html"])}</p>\n'
             f'      <p class="dato-lbl">{raw(d["lbl"])}</p>\n'
+            + render_delta(d.get("delta")) +
             f'      <p class="dato-body">{raw(d["body_html"])}</p>\n'
             '    </div>\n  </section>')
 
@@ -225,6 +235,74 @@ def render_apendice(items, lang):
             '      </dl>\n    </article>')
     out.append('  </section>')
     return "\n".join(out)
+
+
+# ── glosario en contexto ─────────────────────────────────────────────────────
+# El JSON aporta por idioma una lista "glosario": [{"id", "termino", "def",
+# "buscar": [formas…]}]. El generador enlaza la primera aparición de cada
+# término en cada sección y añade el glosario al final del número.
+
+TERM_SKIP_TAGS = {"a", "h1", "h2", "h3", "dt", "button", "svg", "script", "style"}
+TERM_SKIP_CLASSES = {"tags", "ti-cat", "byline", "cite", "dato-num", "dato-lbl",
+                     "dato-delta", "portada-meta", "sec-head", "appendix-meta",
+                     "atlas-head", "sec-desc", "article-deck"}
+VOID_TAGS = {"br", "img", "hr", "meta", "link", "input", "source", "wbr"}
+_WORD = "0-9A-Za-zÁÉÍÓÚÜÑáéíóúüñ"
+
+
+def link_terms(section_html, glosario):
+    """Enlaza la primera aparición de cada término dentro de una sección."""
+    import re as _re
+    forms = []                                   # (forma, id), las largas primero
+    for g in glosario:
+        for f in g.get("buscar") or [g["termino"]]:
+            forms.append((f, g["id"]))
+    forms.sort(key=lambda x: -len(x[0]))
+    done, stack, out = set(), [], []
+    for tok in _re.split(r"(<[^>]+>)", section_html):
+        if tok.startswith("<"):
+            m = _re.match(r"<(/?)([a-zA-Z0-9]+)([^>]*)>", tok)
+            if m and m.group(2).lower() not in VOID_TAGS and not tok.endswith("/>"):
+                tag = m.group(2).lower()
+                if m.group(1):
+                    while stack and stack.pop()[0] != tag:
+                        pass
+                else:
+                    cls = _re.search(r'class="([^"]*)"', m.group(3))
+                    skip = tag in TERM_SKIP_TAGS or bool(
+                        cls and TERM_SKIP_CLASSES & set(cls.group(1).split()))
+                    stack.append((tag, skip))
+            out.append(tok)
+            continue
+        if not tok.strip() or any(s for _, s in stack):
+            out.append(tok)
+            continue
+        hits = []                                # (inicio, fin, id)
+        for form, tid in forms:
+            if tid in done or any(h[2] == tid for h in hits):
+                continue
+            m = _re.search(rf"(?<![{_WORD}]){_re.escape(form)}(?![{_WORD}])", tok)
+            if m and not any(m.start() < h[1] and h[0] < m.end() for h in hits):
+                hits.append((m.start(), m.end(), tid))
+        pos, piece = 0, []
+        for start, end, tid in sorted(hits):
+            piece.append(tok[pos:start])
+            piece.append(f'<a class="term" href="#def-{tid}">{tok[start:end]}</a>')
+            pos = end
+            done.add(tid)
+        piece.append(tok[pos:])
+        out.append("".join(piece))
+    return "".join(out)
+
+
+def render_glosario(items, lang):
+    title = "Glosario de este número" if lang == "es" else "Glossary for this issue"
+    rows = "\n".join(
+        f'      <div class="glosario-item" id="def-{e(g["id"])}"><dt>{raw(g["termino"])}</dt>'
+        f'<dd>{raw(g["def"])}</dd></div>' for g in items)
+    return ('  <section class="glosario" id="glosario">\n'
+            f'    <h2 class="glosario-title">{e(title)}</h2>\n'
+            '    <dl>\n' + rows + '\n    </dl>\n  </section>')
 
 
 DESCS = {
@@ -275,7 +353,7 @@ def document(meta, lang, audio_rel=None):
     sub_science = "Ciencia · Tecnología · Industria" if lang == "es" else "Science · Technology · Industry"
     edic = (f"Edición semanal · español" if lang == "es" else "Weekly edition · English")
 
-    sections = "\n\n".join([
+    rendered = [
         render_pulso(c["pulso"], lang, meta["numero"]),
         render_portada(c["portada"], lang),
         render_papers(c["papers"], lang),
@@ -285,7 +363,14 @@ def document(meta, lang, audio_rel=None):
         render_contraste(c["contraste"], lang),
         render_dato(c["dato"], lang),
         render_apendice(c["apendice"], lang),
-    ])
+    ]
+    glosario = c.get("glosario") or []
+    glosario_js = ""
+    if glosario:
+        rendered = [link_terms(sec, glosario) for sec in rendered]
+        rendered.append(render_glosario(glosario, lang))
+        glosario_js = f'\n<script src="{up}assets/glosario.js?v={CSSV}" defer></script>'
+    sections = "\n\n".join(rendered)
 
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -337,7 +422,7 @@ def document(meta, lang, audio_rel=None):
 </main>
 
 <script src="{up}assets/reader-preferences.js?v={CSSV}" defer></script>
-<script src="{up}assets/toc-observer.js?v={CSSV}" defer></script>{listen}
+<script src="{up}assets/toc-observer.js?v={CSSV}" defer></script>{glosario_js}{listen}
 </body>
 </html>
 """
