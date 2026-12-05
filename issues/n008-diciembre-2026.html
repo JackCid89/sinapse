@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..900;1,8..60,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../assets/sinapse.css?v=20261201a" />
+<link rel="stylesheet" href="../assets/sinapse.css?v=20261204a" />
 </head>
 <body>
 
@@ -59,6 +59,8 @@
   <p class="lede">
     <strong>En esta edición:</strong> un número especial sobre el año en que los modelos de OpenAI y Anthropic empezaron a cerrar problemas abiertos de matemáticas. La portada explica qué se ha verificado de la prueba de la hipótesis de Riemann y qué falta. El resto del número separa lo publicado de lo rumoreado: Navier-Stokes, los 722 manuscritos de octubre, la criptografía poscuántica y los algoritmos cuánticos que ahora diseñan agentes. La columna de Jack busca precedentes de pruebas que nadie lee enteras. Passiflora revisa cuánto de la computación cuántica ha avanzado en el laboratorio y cuánto en las estimaciones.
   </p>
+
+  <p class="correcciones-aviso"><a href="#correcciones">Este número tiene correcciones del 4 de diciembre de 2026.</a></p>
 
   <nav class="toc" aria-label="Índice">
     <ol>
@@ -204,7 +206,7 @@
         <div class="ti-cat">IA · Agentes</div>
         <div class="ti-body">
           <h3>722 manuscritos, tres horas por resultado</h3>
-          <p>Según OpenAI, el modelo interno que produjo la publicación del 6 de octubre dedicó tres horas de media a cada resultado y se probó sobre unos 4.000 problemas. Cerca de la mitad de los manuscritos lleva una prueba verificable en Lean. Comprobar que esa prueba corresponde a lo que afirma el texto hay que hacerlo a mano, y algunas formalizaciones demuestran resultados más débiles que los anunciados. La empresa no responde de la validez de los resultados sin formalizar.</p>
+          <p>Según OpenAI, el modelo interno que produjo <a href="https://github.com/openai/math" target="_blank" rel="noopener">la publicación del 6 de octubre</a> dedicó tres horas de media a cada resultado y se probó sobre unos 4.000 problemas. Sobre cuántos llevan una prueba verificable en Lean, los recuentos publicados difieren: uno cuenta 235 de las 372 familias de resultados y otro, 162 manuscritos. Comprobar que esa prueba corresponde a lo que afirma el texto hay que hacerlo a mano, y algunas formalizaciones demuestran resultados más débiles que los anunciados. La empresa no responde de la validez de los resultados sin formalizar.</p>
         </div>
       </article>
       <article class="ti-item">
@@ -231,8 +233,8 @@
       <article class="ti-item">
         <div class="ti-cat">Gobernanza · Matemáticas</div>
         <div class="ti-body">
-          <h3>Veintiocho medallistas Fields firman contra el uso de los problemas abiertos como marcador</h3>
-          <p>El 11 de septiembre, tres días después del anuncio de <a class="term" href="#def-navier">Navier-Stokes</a>, 28 medallistas Fields publicaron la declaración <em>A Severe Misalignment of AI in Mathematics</em>. Advierte del daño que causa tratar los problemas sin resolver como pruebas de rendimiento que no mejoran la comprensión humana. OpenAI formó después un consejo asesor de nueve matemáticos, alojado en el Instituto de Estudios Avanzados de Princeton, que publicó recomendaciones el 29 de septiembre. La empresa había dicho que empezó a trabajar a gran escala en los <a class="term" href="#def-milenio">problemas del milenio</a> el 1 de septiembre, tras oír rumores de que Anthropic había resuelto dos.</p>
+          <h3>Más de veinte medallistas Fields firman contra el uso de los problemas abiertos como marcador</h3>
+          <p>El 11 de septiembre, tres días después del anuncio de <a class="term" href="#def-navier">Navier-Stokes</a>, un grupo de medallistas Fields publicó la declaración <a href="https://mathandai.org" target="_blank" rel="noopener"><em>A Severe Misalignment of AI in Mathematics</em></a>. El número de firmantes varía según la fuente y la fecha: 25 en la mayoría de las crónicas, 26 según la EPFL y 28 en recuentos posteriores, porque sigue abierta a firmas. Advierte del daño que causa tratar los problemas sin resolver como pruebas de rendimiento que no mejoran la comprensión humana. OpenAI formó después un consejo asesor de nueve matemáticos, alojado en el Instituto de Estudios Avanzados de Princeton, que publicó recomendaciones el 29 de septiembre. La empresa había dicho que empezó a trabajar a gran escala en los <a class="term" href="#def-milenio">problemas del milenio</a> el 1 de septiembre, tras oír rumores de que Anthropic había resuelto dos.</p>
         </div>
       </article>
       <article class="ti-item">
@@ -384,6 +386,15 @@
     </article>
   </section>
 
+  <section class="correcciones" id="correcciones">
+    <h2 class="correcciones-title">Correcciones</h2>
+    <p class="correcciones-intro">Revisado el 4 de diciembre de 2026. Al contrastar el número con sus fuentes se corrigieron estos puntos.</p>
+    <ul>
+      <li>Industria: el número de medallistas Fields que firmaron la declaración varía entre 25 y 28 según la fuente y la fecha. Decía 28.</li>
+      <li>Tech: los recuentos de cuántos manuscritos de OpenAI llevan formalización en Lean difieren entre sí. Decía «cerca de la mitad».</li>
+    </ul>
+  </section>
+
   <section class="glosario" id="glosario">
     <h2 class="glosario-title">Glosario de este número</h2>
     <dl>
@@ -429,8 +440,8 @@
 
 </main>
 
-<script src="../assets/reader-preferences.js?v=20261201a" defer></script>
-<script src="../assets/toc-observer.js?v=20261201a" defer></script>
-<script src="../assets/glosario.js?v=20261201a" defer></script>
+<script src="../assets/reader-preferences.js?v=20261204a" defer></script>
+<script src="../assets/toc-observer.js?v=20261204a" defer></script>
+<script src="../assets/glosario.js?v=20261204a" defer></script>
 </body>
 </html>

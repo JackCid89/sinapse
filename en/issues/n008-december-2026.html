@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..900;1,8..60,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../../assets/sinapse.css?v=20261201a" />
+<link rel="stylesheet" href="../../assets/sinapse.css?v=20261204a" />
 </head>
 <body>
 
@@ -41,7 +41,7 @@
 <main class="page" id="top">
 
   <header class="masthead">
-    <h1 class="wordmark"><a href="../../index.html">sinapse<span class="dot">.</span></a></h1>
+    <h1 class="wordmark"><a href="../index.html">sinapse<span class="dot">.</span></a></h1>
     <div class="meta">
       <strong>No. 008</strong><br>
       Week 49 · 25 Nov – 1 Dec 2026<br>
@@ -59,6 +59,8 @@
   <p class="lede">
     <strong>In this issue:</strong> a special number on the year in which models from OpenAI and Anthropic began to close open problems in mathematics. The cover explains what has been verified in the proof of the Riemann hypothesis and what is missing. The rest of the issue separates what is published from what is rumoured: Navier-Stokes, the 722 manuscripts of October, post-quantum cryptography and the quantum algorithms that agents now design. Jack's column looks for precedents of proofs nobody reads in full. Passiflora checks how much of quantum computing has advanced in the laboratory and how much in the estimates.
   </p>
+
+  <p class="correcciones-aviso"><a href="#correcciones">This issue carries corrections dated 4 December 2026.</a></p>
 
   <nav class="toc" aria-label="Contents">
     <ol>
@@ -204,7 +206,7 @@
         <div class="ti-cat">AI · Agents</div>
         <div class="ti-body">
           <h3>722 manuscripts, three hours per result</h3>
-          <p>According to OpenAI, the internal model behind the 6 October release spent three hours on average on each result and was tried on about 4,000 problems. About half of the manuscripts come with a proof that can be checked in Lean. Confirming that the proof corresponds to what the text claims has to be done by hand, and some formalisations prove weaker results than those announced. The company does not vouch for the validity of the unformalised results.</p>
+          <p>According to OpenAI, the internal model behind <a href="https://github.com/openai/math" target="_blank" rel="noopener">the 6 October release</a> spent three hours on average on each result and was tried on about 4,000 problems. On how many come with a proof that can be checked in Lean, the published counts differ: one gives 235 of the 372 result families and another gives 162 manuscripts. Confirming that the proof corresponds to what the text claims has to be done by hand, and some formalisations prove weaker results than those announced. The company does not vouch for the validity of the unformalised results.</p>
         </div>
       </article>
       <article class="ti-item">
@@ -231,8 +233,8 @@
       <article class="ti-item">
         <div class="ti-cat">Governance · Mathematics</div>
         <div class="ti-body">
-          <h3>Twenty-eight Fields medallists sign against using open problems as a scoreboard</h3>
-          <p>On 11 September, three days after the <a class="term" href="#def-navier">Navier-Stokes</a> announcement, 28 Fields medallists published the declaration <em>A Severe Misalignment of AI in Mathematics</em>. It warns of the damage done by treating unsolved problems as benchmarks that do not improve human understanding. OpenAI then formed an advisory board of nine mathematicians, hosted at the Institute for Advanced Study in Princeton, which published recommendations on 29 September. The company had said it began large-scale work on the <a class="term" href="#def-milenio">Millennium problems</a> on 1 September, after hearing rumours that Anthropic had solved two.</p>
+          <h3>More than twenty Fields medallists sign against using open problems as a scoreboard</h3>
+          <p>On 11 September, three days after the <a class="term" href="#def-navier">Navier-Stokes</a> announcement, a group of Fields medallists published the declaration <a href="https://mathandai.org" target="_blank" rel="noopener"><em>A Severe Misalignment of AI in Mathematics</em></a>. The number of signatories varies with the source and the date: 25 in most reports, 26 according to EPFL and 28 in later counts, because it remains open to signatures. It warns of the damage done by treating unsolved problems as benchmarks that do not improve human understanding. OpenAI then formed an advisory board of nine mathematicians, hosted at the Institute for Advanced Study in Princeton, which published recommendations on 29 September. The company had said it began large-scale work on the <a class="term" href="#def-milenio">Millennium problems</a> on 1 September, after hearing rumours that Anthropic had solved two.</p>
         </div>
       </article>
       <article class="ti-item">
@@ -384,6 +386,15 @@
     </article>
   </section>
 
+  <section class="correcciones" id="correcciones">
+    <h2 class="correcciones-title">Corrections</h2>
+    <p class="correcciones-intro">Reviewed on 4 December 2026. Checking the issue against its sources led to these corrections.</p>
+    <ul>
+      <li>Industry: the number of Fields medallists who signed the declaration varies between 25 and 28 depending on the source and the date. The text said 28.</li>
+      <li>Tech: the counts of how many OpenAI manuscripts carry a Lean formalisation differ from one another. The text said "about half".</li>
+    </ul>
+  </section>
+
   <section class="glosario" id="glosario">
     <h2 class="glosario-title">Glossary for this issue</h2>
     <dl>
@@ -429,8 +440,8 @@
 
 </main>
 
-<script src="../../assets/reader-preferences.js?v=20261201a" defer></script>
-<script src="../../assets/toc-observer.js?v=20261201a" defer></script>
-<script src="../../assets/glosario.js?v=20261201a" defer></script>
+<script src="../../assets/reader-preferences.js?v=20261204a" defer></script>
+<script src="../../assets/toc-observer.js?v=20261204a" defer></script>
+<script src="../../assets/glosario.js?v=20261204a" defer></script>
 </body>
 </html>
