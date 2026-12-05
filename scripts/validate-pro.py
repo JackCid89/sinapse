@@ -314,6 +314,59 @@ def layer_rotation(site: Path):
 
 # ── Resumen ─────────────────────────────────────────────────────────────────
 
+GLOSSARY_MIN_TERMS = 8
+GLOSSARY_MAX_WORDS = 45
+
+
+def layer_glossary(site: Path):
+    """Cada número lleva glosario en contexto, igual en ES y EN."""
+    reg = site / "data" / "registro.json"
+    try:
+        data = json.loads(reg.read_text(encoding="utf-8"))
+    except Exception:
+        report("GLOSSARY", "skip", "registro.json ilegible")
+        return
+    bad, terms_total = [], 0
+    for n in data.get("numeros", []):
+        en_file = (n.get("i18n", {}).get("en", {}) or {}).get("archivo")
+        pages = {"ES": site / "issues" / n["archivo"],
+                 "EN": site / "en" / "issues" / en_file if en_file else None}
+        ids = {}
+        for lang, path in pages.items():
+            if not (path and path.exists()):
+                continue
+            t = path.read_text(encoding="utf-8")
+            tag = f"N°{n['numero']} {lang}"
+            entries = dict(re.findall(
+                r'<div class="glosario-item" id="def-([^"]+)"><dt>.*?</dt><dd>(.*?)</dd></div>', t, re.S))
+            links = set(re.findall(r'<a class="term" href="#def-([^"]+)"', t))
+            ids[lang] = sorted(entries)
+            if len(entries) < GLOSSARY_MIN_TERMS:
+                bad.append(f"{tag}: {len(entries)} términos (mínimo {GLOSSARY_MIN_TERMS})")
+                continue
+            terms_total += len(entries)
+            if "assets/glosario.js" not in t:
+                bad.append(f"{tag}: falta cargar assets/glosario.js")
+            orphans = sorted(links - set(entries))
+            unused = sorted(set(entries) - links)
+            if orphans:
+                bad.append(f"{tag}: enlaces sin definición: {', '.join(orphans[:6])}")
+            if unused:
+                bad.append(f"{tag}: definiciones sin enlace en el texto: {', '.join(unused[:6])}")
+            long_defs = [k for k, v in entries.items()
+                         if len(re.sub(r"<[^>]+>", " ", v).split()) > GLOSSARY_MAX_WORDS]
+            if long_defs:
+                bad.append(f"{tag}: definiciones de más de {GLOSSARY_MAX_WORDS} palabras: "
+                           + ", ".join(long_defs[:6]))
+        if len(ids) == 2 and ids["ES"] != ids["EN"]:
+            bad.append(f"N°{n['numero']}: ES y EN no definen los mismos términos")
+    if bad:
+        report("GLOSSARY", "fail", f"{len(bad)} problema(s) de glosario:")
+        print("\n".join("      " + b for b in bad[:16]))
+    else:
+        report("GLOSSARY", "ok", f"glosario en contexto en todos los números ({terms_total} definiciones)")
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--site", default=".")
@@ -329,6 +382,7 @@ def main():
     layer_links(site, args.external)
     layer_a11y(site)
     layer_parity(site)
+    layer_glossary(site)
     layer_audio(site)
     layer_rotation(site)
 

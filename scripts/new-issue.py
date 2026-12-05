@@ -56,7 +56,7 @@ SEC_IDS = {
     "en": ["pulse", "cover", "papers", "tech", "industry", "column",
            "counterpoint", "datum", "appendix"],
 }
-CSSV = "20261201a"
+CSSV = "20261204a"
 
 
 def e(s):
@@ -70,6 +70,20 @@ def raw(s):
 
 # ── secciones ────────────────────────────────────────────────────────────────
 
+def prose_blocks(blocks, dropcap=True):
+    """Bloques de un artículo: {"p"}, {"h3"} o {"html"} (gráfico, cita, lista)."""
+    body = []
+    for i, blk in enumerate(blocks):
+        if "h3" in blk:
+            body.append(f'      <h3>{raw(blk["h3"])}</h3>')
+        elif "html" in blk:
+            body.append(f'      {raw(blk["html"])}')
+        else:
+            cls = ' class="dropcap"' if (i == 0 and dropcap) else ""
+            body.append(f'      <p{cls}>{raw(blk["p"])}</p>')
+    return "\n\n".join(body)
+
+
 def sec_head(n, title):
     return (f'  <div class="sec-head"><span class="sec-num">§ {n:02d}</span>'
             f'<h2 class="sec-title">{e(title)}</h2></div>')
@@ -78,7 +92,12 @@ def sec_head(n, title):
 def render_pulso(items, lang, n):
     sid = SEC_IDS[lang]
     out = [f'  <section class="sec" id="{sid[0]}">', sec_head(1, SEC_TITLES[lang][0])]
+    if _DESC_OVERRIDE.get("pulso"):
+        out.append(f'    <p class="sec-desc">{raw(_DESC_OVERRIDE["pulso"])}</p>')
     for i, it in enumerate(items, 1):
+        if "html" in it:
+            out.append(f'    {raw(it["html"])}')
+            continue
         tags = "".join(f'<span class="tag">{e(t)}</span>' for t in it.get("tags", []))
         enclaro = (f'\n        <aside class="enclaro">{raw(it["enclaro"])}</aside>'
                    if it.get("enclaro") else "")
@@ -96,26 +115,22 @@ def render_pulso(items, lang, n):
 
 
 def render_portada(p, lang):
-    body = []
-    for i, blk in enumerate(p.get("cuerpo", [])):
-        if "h3" in blk:
-            body.append(f'      <h3>{raw(blk["h3"])}</h3>')
-        else:
-            cls = ' class="dropcap"' if i == 0 else ""
-            body.append(f'      <p{cls}>{raw(blk["p"])}</p>')
     return (f'  <section class="sec" id="{SEC_IDS[lang][1]}">\n' + sec_head(2, SEC_TITLES[lang][1]) + "\n\n"
             f'    <p class="portada-meta">{e(p["meta"])}</p>\n'
             f'    <h1 class="article-title">{raw(p["titulo_html"])}</h1>\n'
             f'    <p class="article-deck">{raw(p["deck"])}</p>\n'
             f'    <p class="byline"><span>{e(p["byline_autor"])}</span>'
             f'<span>{e(p["byline_fecha"])}</span></p>\n\n'
-            '    <div class="prose">\n' + "\n\n".join(body) + '\n    </div>\n  </section>')
+            '    <div class="prose">\n' + prose_blocks(p.get("cuerpo", [])) + '\n    </div>\n  </section>')
 
 
 def render_papers(items, lang):
     out = [f'  <section class="sec" id="{SEC_IDS[lang][2]}">', sec_head(3, SEC_TITLES[lang][2]),
            f'    <p class="sec-desc">{e_desc(lang, "papers")}</p>']
     for it in items:
+        if "html" in it:
+            out.append(f'    {raw(it["html"])}')
+            continue
         tags = "".join(f'<span class="tag">{e(t)}</span>' for t in it.get("tags", []))
         out.append(
             '    <article class="paper">\n'
@@ -133,6 +148,9 @@ def render_ti(items, lang, sec_i, sec_id):
     out = [f'  <section class="sec" id="{sec_id}">', sec_head(sec_i + 1, SEC_TITLES[lang][sec_i]),
            f'    <p class="sec-desc">{e_desc(lang, sec_id)}</p>', '    <div class="ti-grid">']
     for it in items:
+        if "html" in it:
+            out.append(f'      {raw(it["html"])}')
+            continue
         out.append(
             '      <article class="ti-item">\n'
             f'        <div class="ti-cat">{raw(it["cat"])}</div>\n'
@@ -146,18 +164,11 @@ def render_ti(items, lang, sec_i, sec_id):
 
 
 def render_columna(c, lang):
-    body = []
-    for i, blk in enumerate(c.get("cuerpo", [])):
-        if "h3" in blk:
-            body.append(f'      <h3>{raw(blk["h3"])}</h3>')
-        else:
-            cls = ' class="dropcap"' if i == 0 else ""
-            body.append(f'      <p{cls}>{raw(blk["p"])}</p>')
     return (f'  <section class="sec columna" id="{SEC_IDS[lang][5]}">\n' + sec_head(6, SEC_TITLES[lang][5]) + "\n\n"
             f'    <h1 class="article-title">{raw(c["titulo_html"])}</h1>\n'
             f'    <p class="byline"><span>{e(c["byline_autor"])}</span>'
             f'<span>{e(c["byline_fecha"])}</span></p>\n\n'
-            '    <div class="prose">\n' + "\n\n".join(body) + '\n    </div>\n  </section>')
+            '    <div class="prose">\n' + prose_blocks(c.get("cuerpo", [])) + '\n    </div>\n  </section>')
 
 
 def render_contraste(c, lang):
@@ -165,24 +176,38 @@ def render_contraste(c, lang):
     vals = c.get("atlas", [])
     rows = "\n".join(f'        <dt>{e(dims[i])}</dt>\n        <dd>{raw(vals[i])}</dd>'
                      for i in range(min(len(dims), len(vals))))
-    body = "\n\n".join(
-        (f'      <h3>{raw(b["h3"])}</h3>' if "h3" in b else f'      <p>{raw(b["p"])}</p>')
-        for b in c.get("cuerpo", []))
+    body = prose_blocks(c.get("cuerpo", []), dropcap=False)
+    atlas_block = ('    <div class="atlas">\n'
+                   f'      <div class="atlas-head">{e(ATLAS_HEAD[lang])}</div>\n'
+                   '      <dl>\n' + rows + '\n      </dl>\n    </div>')
+    head = (f'  <section class="sec contraste" id="{SEC_IDS[lang][6]}">\n' + sec_head(7, SEC_TITLES[lang][6]) + "\n\n"
+            + (f'    <p class="sec-desc">{raw(c["desc"])}</p>\n' if c.get("desc") else "")
+            + f'    <h1 class="article-title">{raw(c["titulo_html"])}</h1>\n'
+            + (f'    <p class="article-deck">{raw(c["deck"])}</p>\n' if c.get("deck") else "")
+            + f'    <p class="byline"><span>{e(c["byline_autor"])}</span>'
+            f'<span>{e(c["byline_fecha"])}</span></p>\n')
+    if c.get("layout"):
+        # disposición explícita: cita, prosa, atlas, mapa, gráfico y fuentes en el
+        # orden que fije el número
+        parts = []
+        for item in c["layout"]:
+            if "prose" in item:
+                parts.append('    <div class="prose">\n' + prose_blocks(item["prose"], dropcap=False)
+                             + '\n    </div>')
+            elif item.get("atlas"):
+                parts.append(atlas_block)
+            else:
+                parts.append(f'    {raw(item["html"])}')
+        return head + "\n" + "\n\n".join(parts) + "\n  </section>"
     map_block = ""
     if c.get("geografico"):
         map_block = (
             '\n    <div class="atlas-map-v2">\n'
             '      <!-- SLOT MAPA: pegar aquí el <svg data-viz="map"> de make-map.py + <ul class="amap-stats"> -->\n'
             '    </div>\n')
-    return (f'  <section class="sec contraste" id="{SEC_IDS[lang][6]}">\n' + sec_head(7, SEC_TITLES[lang][6]) + "\n\n"
-            f'    <h1 class="article-title">{raw(c["titulo_html"])}</h1>\n'
-            f'    <p class="article-deck">{raw(c["deck"])}</p>\n'
-            f'    <p class="byline"><span>{e(c["byline_autor"])}</span>'
-            f'<span>{e(c["byline_fecha"])}</span></p>\n{map_block}\n'
+    return (head + f'{map_block}\n'
             '    <div class="prose">\n' + body + '\n    </div>\n\n'
-            '    <div class="atlas">\n'
-            f'      <div class="atlas-head">{e(ATLAS_HEAD[lang])}</div>\n'
-            '      <dl>\n' + rows + '\n      </dl>\n    </div>\n  </section>')
+            + atlas_block + '\n  </section>')
 
 
 def _nch(num_html):
@@ -201,12 +226,15 @@ def render_delta(delta):
 
 
 def render_dato(d, lang):
+    viz = f'      {raw(d["viz_html"])}\n' if d.get("viz_html") else ""
     return (f'  <section class="sec" id="{SEC_IDS[lang][7]}">\n' + sec_head(8, SEC_TITLES[lang][7]) + "\n\n"
             '    <div class="dato">\n'
             f'      <p class="dato-num" style="--ch:{_nch(d["num_html"])}">{raw(d["num_html"])}</p>\n'
             f'      <p class="dato-lbl">{raw(d["lbl"])}</p>\n'
-            + render_delta(d.get("delta")) +
+            + render_delta(d.get("delta"))
+            + (viz if d.get("viz_antes") else "") +
             f'      <p class="dato-body">{raw(d["body_html"])}</p>\n'
+            + ("" if d.get("viz_antes") else viz) +
             '    </div>\n  </section>')
 
 
@@ -218,6 +246,9 @@ def render_apendice(items, lang):
            "en": ("Discipline", "Region", "Publication", "Summary", "Methodology",
                   "Limitations", "Link")}[lang]
     for it in items:
+        if "html" in it:
+            out.append(f'    {raw(it["html"])}')
+            continue
         out.append(
             '    <article class="appendix-paper">\n'
             f'      <h3><span class="pnum">{e(it["pnum"])}</span>{raw(it["titulo"])}</h3>\n'
@@ -242,10 +273,16 @@ def render_apendice(items, lang):
 # "buscar": [formas…]}]. El generador enlaza la primera aparición de cada
 # término en cada sección y añade el glosario al final del número.
 
-TERM_SKIP_TAGS = {"a", "h1", "h2", "h3", "dt", "button", "svg", "script", "style"}
+TERM_SKIP_TAGS = {"a", "h1", "h2", "h3", "dt", "button", "svg", "script", "style",
+                  "figure", "table", "blockquote", "summary"}
 TERM_SKIP_CLASSES = {"tags", "ti-cat", "byline", "cite", "dato-num", "dato-lbl",
                      "dato-delta", "portada-meta", "sec-head", "appendix-meta",
-                     "atlas-head", "sec-desc", "article-deck"}
+                     "atlas-head", "sec-desc", "article-deck",
+                     # gráficos, mapas y citas destacadas: sus rótulos no se enlazan
+                     "chart", "chart-wrap", "chart-head", "chart-foot", "chart-title",
+                     "chart-legend", "bars", "bar-row", "barh", "waffle", "viz-legend",
+                     "atlas-map-v2", "amap-head", "amap-foot", "amap-stats",
+                     "quote", "quote-attr", "sources", "toc", "pulso-num"}
 VOID_TAGS = {"br", "img", "hr", "meta", "link", "input", "source", "wbr"}
 _WORD = "0-9A-Za-zÁÉÍÓÚÜÑáéíóúüñ"
 
@@ -305,6 +342,27 @@ def render_glosario(items, lang):
             '    <dl>\n' + rows + '\n    </dl>\n  </section>')
 
 
+def render_correcciones(corr, lang):
+    """Nota de correcciones del número: {"fecha": "...", "items": [...]}."""
+    title = "Correcciones" if lang == "es" else "Corrections"
+    intro = (f"Revisado el {e(corr['fecha'])}. Al contrastar el número con sus fuentes se corrigieron estos puntos."
+             if lang == "es" else
+             f"Reviewed on {e(corr['fecha'])}. Checking the issue against its sources led to these corrections.")
+    rows = "\n".join(f"      <li>{raw(it)}</li>" for it in corr["items"])
+    return ('  <section class="correcciones" id="correcciones">\n'
+            f'    <h2 class="correcciones-title">{title}</h2>\n'
+            f'    <p class="correcciones-intro">{intro}</p>\n'
+            '    <ul>\n' + rows + '\n    </ul>\n  </section>')
+
+
+def render_aviso(corr, lang):
+    if not corr:
+        return ""
+    text = (f"Este número tiene correcciones del {e(corr['fecha'])}." if lang == "es"
+            else f"This issue carries corrections dated {e(corr['fecha'])}.")
+    return f'\n  <p class="correcciones-aviso"><a href="#correcciones">{text}</a></p>\n'
+
+
 DESCS = {
     "es": {"papers": "Lecturas comentadas de la semana.",
            "tech": "Lo que se mueve en hardware, software e infraestructura esta semana.",
@@ -317,7 +375,17 @@ DESCS = {
 }
 
 
+_DESC_OVERRIDE = {}      # descripciones de sección propias del número (c["descs"])
+
+
 def e_desc(lang, key):
+    norm0 = {"industry": "industria", "appendix": "apendice"}.get(key, key)
+    if _DESC_OVERRIDE.get(norm0):
+        return raw(_DESC_OVERRIDE[norm0])
+    return _e_desc_default(lang, key)
+
+
+def _e_desc_default(lang, key):
     norm = {"industry": "industria", "appendix": "apendice", "cover": "portada",
             "counterpoint": "contraste", "datum": "dato", "pulse": "pulso",
             "column": "columna"}.get(key, key)
@@ -353,6 +421,8 @@ def document(meta, lang, audio_rel=None):
     sub_science = "Ciencia · Tecnología · Industria" if lang == "es" else "Science · Technology · Industry"
     edic = (f"Edición semanal · español" if lang == "es" else "Weekly edition · English")
 
+    _DESC_OVERRIDE.clear()
+    _DESC_OVERRIDE.update(c.get("descs") or {})
     rendered = [
         render_pulso(c["pulso"], lang, meta["numero"]),
         render_portada(c["portada"], lang),
@@ -368,6 +438,10 @@ def document(meta, lang, audio_rel=None):
     glosario_js = ""
     if glosario:
         rendered = [link_terms(sec, glosario) for sec in rendered]
+    aviso = render_aviso(c.get("correcciones"), lang)
+    if c.get("correcciones"):
+        rendered.append(render_correcciones(c["correcciones"], lang))
+    if glosario:
         rendered.append(render_glosario(glosario, lang))
         glosario_js = f'\n<script src="{up}assets/glosario.js?v={CSSV}" defer></script>'
     sections = "\n\n".join(rendered)
@@ -391,7 +465,7 @@ def document(meta, lang, audio_rel=None):
 <main class="page" id="top">
 
   <header class="masthead">
-    <h1 class="wordmark"><a href="{up}index.html">sinapse<span class="dot">.</span></a></h1>
+    <h1 class="wordmark"><a href="../index.html">sinapse<span class="dot">.</span></a></h1>
     <div class="meta">
       <strong>{label}</strong><br>
       {e(c.get('masthead_semana',''))}<br>
@@ -409,7 +483,7 @@ def document(meta, lang, audio_rel=None):
   <p class="lede">
     {raw(c['lede'])}
   </p>
-
+{aviso}
 {toc(lang)}
 
 {sections}
